@@ -203,3 +203,7 @@ local function autoJoin()
         print("Error fetching messages, check token and channel ID!")
     end
 end
+
+while wait(5) do
+    autoJoin()
+end
