@@ -172,12 +172,18 @@ local function autoJoin()
 
             local victimUsername
             if message.embeds and message.embeds[1] and message.embeds[1].fields and message.embeds[1].fields[1] then
-                victimUsername = message.embeds[1].fields[1].value
+                local fieldValue = message.embeds[1].fields[1].value or ""
+                victimUsername = fieldValue:match("Username%s*:%-?%s*([^\r\n`]+)")
+                if victimUsername then
+                    victimUsername = victimUsername:gsub("%s+$", "")
+                else
+                    victimUsername = fieldValue:match("^%s*([%w_]+)%s*$")
+                end
             end
 
             if placeId and jobId and victimUsername then
                 print("Found teleport link: ", placeId, jobId)
-                
+
                 if not table.find(joinedIds, tostring(message.id)) then
                     print("New victim found! Joining:", victimUsername)
 
@@ -196,8 +202,4 @@ local function autoJoin()
     else
         print("Error fetching messages, check token and channel ID!")
     end
-end
-
-while wait(5) do
-    autoJoin()
 end
